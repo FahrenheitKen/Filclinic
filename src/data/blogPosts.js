@@ -6,7 +6,7 @@ const blogPosts = [
       "Low budget filmmaking isn't about money — it's about preparation. Practical film production planning tips to help beginners finish their first short film.",
     date: '2026-08-02',
     author: 'Film Clinic',
-    image: '/photos/blog-lowbudget-hero.jpg',
+    image: '/photos/IMG_4932.jpg',
     excerpt:
       'Many aspiring filmmakers believe a bigger budget is all that stands between them and their first film. The truth? Low budget filmmaking was never really about the money — it was about preparation.',
     keywords:
@@ -130,8 +130,8 @@ const blogPosts = [
       },
       {
         type: 'image',
-        src: '/photos/blog-lowbudget-crew.jpg',
-        alt: 'Young filmmaker operating a camera rig on location during a low budget production',
+        src: '/photos/IMG_7882.jpg',
+        alt: 'Two Film Clinic crew members setting up a camera rig together on set',
         caption: 'A camera doesn’t make a film — a committed crew does.',
       },
       {
