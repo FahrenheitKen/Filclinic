@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import SectionTitle from '../components/SectionTitle'
 import usePageMeta from '../hooks/usePageTitle'
 import { HiChevronLeft, HiChevronRight, HiX } from 'react-icons/hi'
@@ -32,8 +32,116 @@ const cohorts = [
       '_MG_8016.jpg',
     ],
   },
-  // Future cohorts go here:
-  // { id: 'cohort-2', name: 'Cohort 2', date: 'Dec 2025', description: '...', photos: [...] },
+  {
+    id: 'cohort-2',
+    name: 'Cohort 2',
+    date: 'June 2026',
+    description: 'Highlights from our second bootcamp cohort \u2014 filmmakers sharpening their craft through hands-on production.',
+    photos: [
+      '_MG_0152.jpg',
+      '_MG_0157.jpg',
+      '_MG_0158.jpg',
+      '_MG_0160.jpg',
+      '_MG_0161.jpg',
+      '_MG_0162.jpg',
+      '_MG_0164.jpg',
+      '_MG_0166.jpg',
+      '_MG_0167.jpg',
+      '_MG_0168.jpg',
+      '_MG_0171.jpg',
+      '_MG_0175.jpg',
+      '_MG_0177.jpg',
+      '_MG_0179.jpg',
+      '_MG_0183.jpg',
+      '_MG_0187.jpg',
+      '_MG_0188.jpg',
+      '_MG_0189.jpg',
+      '_MG_0190.jpg',
+      '_MG_0191.jpg',
+      '_MG_0193.jpg',
+      '_MG_0195.jpg',
+      '_MG_0197.jpg',
+      '_MG_0200.jpg',
+      '_MG_0201.jpg',
+      '_MG_0204.jpg',
+      '_MG_0205.jpg',
+      '_MG_0206.jpg',
+      '_MG_0207.jpg',
+      '_MG_0208.jpg',
+      '_MG_0209.jpg',
+      '_MG_0210.jpg',
+      '_MG_0212.jpg',
+      '_MG_0214.jpg',
+      '_MG_0215.jpg',
+      '_MG_0219.jpg',
+      '_MG_0220.jpg',
+      '_MG_0221.jpg',
+      '_MG_0222.jpg',
+      '_MG_0223.jpg',
+      '_MG_0224.jpg',
+      '_MG_0228.jpg',
+      '_MG_0230.jpg',
+      '_MG_0231.jpg',
+      '_MG_0232.jpg',
+      '_MG_0233.jpg',
+      '_MG_0234.jpg',
+      '_MG_0235.jpg',
+      '_MG_0236.jpg',
+      '_MG_0238.jpg',
+      '_MG_0239.jpg',
+      '_MG_0240.jpg',
+      '_MG_0243.jpg',
+      '_MG_0245.jpg',
+      '_MG_0250.jpg',
+      '_MG_0252.jpg',
+      '_MG_0253.jpg',
+      '_MG_0254.jpg',
+      '_MG_0257.jpg',
+      '_MG_0258.jpg',
+      '_MG_0261.jpg',
+      '_MG_0264.jpg',
+      '_MG_0267.jpg',
+      '_MG_0268.jpg',
+      '_MG_0269.jpg',
+      '_MG_0270.jpg',
+      '_MG_0273.jpg',
+      '_MG_0274.jpg',
+      '_MG_0275.jpg',
+      '_MG_0276.jpg',
+      '_MG_0277.jpg',
+      '_MG_0278.jpg',
+      '_MG_0279.jpg',
+      '_MG_0282.jpg',
+      '_MG_0283.jpg',
+      '_MG_0285.jpg',
+      '_MG_0289.jpg',
+      '_MG_0301.jpg',
+      '_MG_0302.jpg',
+      '_MG_0303.jpg',
+      '_MG_0305.jpg',
+      '_MG_0306.jpg',
+      '_MG_0307.jpg',
+      '_MG_0309.jpg',
+      '_MG_0310.jpg',
+      '_MG_0311.jpg',
+      '_MG_0312.jpg',
+      '_MG_0316.jpg',
+      '_MG_0318.jpg',
+      '_MG_0325.jpg',
+      '_MG_0326.jpg',
+      '_MG_0328.jpg',
+      '_MG_0329.jpg',
+      '_MG_0331.jpg',
+      '_MG_0333.jpg',
+      '_MG_0334.jpg',
+      '_MG_0335.jpg',
+      '_MG_0342.jpg',
+      '_MG_0343.jpg',
+      '_MG_0344.jpg',
+      '_MG_0367.jpg',
+      '_MG_0368.jpg',
+    ],
+  },
 ]
 
 const INITIAL_COUNT = 16
@@ -41,12 +149,21 @@ const INITIAL_COUNT = 16
 export default function Gallery() {
   const [expanded, setExpanded] = useState({})
   const [lightbox, setLightbox] = useState(null) // { cohortId, index }
+  const { cohortId } = useParams()
 
   usePageMeta(
     'Gallery',
     'Browse photos from Film Clinic Bootcamp cohorts. See our filmmakers in action during hands-on production experiences.',
     'Film Clinic gallery, bootcamp photos Kenya, filmmaking production photos, behind the scenes filmmaking, Film Clinic cohorts'
   )
+
+  useEffect(() => {
+    if (!cohortId) return
+    const el = document.getElementById(cohortId)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [cohortId])
 
   const toggleExpand = (cohortId) => {
     setExpanded((prev) => ({ ...prev, [cohortId]: !prev[cohortId] }))
@@ -114,7 +231,7 @@ export default function Gallery() {
         const hasMore = cohort.photos.length > INITIAL_COUNT
 
         return (
-          <section key={cohort.id} className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <section key={cohort.id} id={cohort.id} className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
             <SectionTitle
               subtitle={cohort.date}
               title={cohort.name}

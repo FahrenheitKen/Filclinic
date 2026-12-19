@@ -21,7 +21,14 @@ const navLinks = [
       { name: 'Soila — Cohort 1', path: '/films/soila' },
     ],
   },
-  { name: 'Gallery', path: '/gallery' },
+  {
+    name: 'Gallery',
+    path: '/gallery',
+    children: [
+      { name: 'Cohort 1', path: '/gallery/cohort-1' },
+      { name: 'Cohort 2', path: '/gallery/cohort-2' },
+    ],
+  },
   { name: 'Blog', path: '/blog' },
   { name: 'Contact', path: '/contact' },
 ]

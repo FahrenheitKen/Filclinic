@@ -55,6 +55,7 @@ export default function App() {
             <Route path="/programs/bootcamp" element={<Bootcamp />} />
             <Route path="/outcomes" element={<Outcomes />} />
             <Route path="/gallery" element={<Gallery />} />
+            <Route path="/gallery/:cohortId" element={<Gallery />} />
             <Route path="/films/soila" element={<Soila />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/blog" element={<Blog />} />

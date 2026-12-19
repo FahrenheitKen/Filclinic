@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 
-const DISMISSED_KEY = 'soila_poster_dismissed'
+const DISMISSED_KEY = 'filmclinic_popup_dismissed_v2'
 
 export default function FloatingPoster() {
   const [visible, setVisible] = useState(false)
@@ -32,11 +32,11 @@ export default function FloatingPoster() {
           &times;
         </button>
 
-        {/* Soila premiere poster linked to the film page */}
-        <Link to="/films/soila" onClick={close}>
+        {/* Bootcamp Cohort 3 poster */}
+        <Link to="/programs/bootcamp" onClick={close}>
           <img
-            src="/photos/soila-poster-teaser.jpg"
-            alt="Soila — Free to Become. Premieres 21 August 2026 on ustadifilms.ke"
+            src="/photos/bootcamp-cohort-3-poster.png"
+            alt="Film Clinic Bootcamp Cohort 3"
             className="w-full rounded-xl shadow-2xl cursor-pointer"
           />
         </Link>
